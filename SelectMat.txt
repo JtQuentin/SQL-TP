@@ -1,0 +1,12 @@
+-- Wording and coefficient (expressed as a percentage) of each subject
+SELECT
+ wording,
+ CONCAT(coef, '%') AS coefficient 
+FROM
+ matter;
+
+-- Sum of coefficients of all subject
+SELECT
+ SUM(coef)
+FROM
+ matter;

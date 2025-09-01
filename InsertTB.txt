@@ -1,0 +1,63 @@
+-- It takes 7 students, including 3 in the same city and 3 whose names are: Dupont, Durand, and Martin. It also takes 2 cities whose name contains « LL »
+INSERT INTO student (name, firstname, dateofbirth, street, postalcod, city)
+VALUES 
+('Dupont', 'Alice', '2002-03-15', '10 rue Cambon', '75001', 'Paris'),
+('Durand', 'Paul',  '2001-07-22', '15 rue Malpart', '59000', 'Lille'),
+('Martin', 'Sophie','2003-01-10', '18 rue de Valmy', '59000', 'Lille'),
+('Bernard', 'Luc',   '2002-05-11', '3 rue de Denain', '59000', 'Lille'),
+('Petit',   'Emma',  '2001-09-30', '7 rue de Bonald', '69007', 'Lyon'),
+('Robert',  'Julien','2002-12-19', '5 Rue du Coq', '13001', 'Marseille'),
+('Moreau',  'Claire','2000-06-25', '6 rue Boulan', '33000', 'Bordeaux');
+
+-- There must be 3 subjects with a coefficient greater than or equal to 1 and at least one of which it is greater than 1
+INSERT INTO matter (codemat, wording, coef) 
+VALUES
+('MAT1', 'Mathématiques', 2),
+('MAT2', 'Français', 1),
+('MAT3', 'Histoire', 1.5);
+
+/*
+5 tests are required, 3 of which have the date between 1/1/2014 and 30/6/2014 (inclusive).
+You also need 2 subjects with more than one test.
+*/
+INSERT INTO test (testdate, place, codemat)
+VALUES
+('2014-02-01', 'A101', 'MAT1'),
+('2013-10-12', 'A102', 'MAT2'),
+('2014-02-02', 'A101', 'MAT1'),
+('2014-07-05', 'A102', 'MAT2'),
+('2014-05-15', 'A103', 'MAT3');
+
+-- 30 marks are required, 18 of which are greater than or equal to 10, 2 equal to 20, and 2 tests with 2 different subjects and less than 6 students marked per test
+INSERT INTO notation (numstud, numtest, score)
+VALUES
+(1, 1, 10),
+(1, 2, 12),
+(1, 3, 19),
+(1, 4, 9),
+(1, 5, 4),
+(2, 1, 20),
+(2, 2, 15),
+(2, 3, 10),
+(2, 4, 5),
+(2, 5, 10),
+(3, 1, 20),
+(3, 2, 14),
+(3, 3, 6),
+(3, 4, 11),
+(3, 5, 13),
+(4, 1, 14),
+(4, 2, 7),
+(4, 3, 2),
+(4, 4, 17),
+(4, 5, 16),
+(5, 1, 8),
+(5, 2, 4),
+(5, 3, 14),
+(5, 4, 19),
+(5, 5, 5),
+(6, 4, 6),
+(6, 5, 12),
+(7, 3, 16),
+(7, 4, 3),
+(7, 5, 4);

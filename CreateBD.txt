@@ -1,0 +1,42 @@
+/*
+Matter (codemat, wording, coef)
+Student (numstud, name, firsname, dateofbirth, street, postalcod, city)
+Test (numtest, testdate, place, codemat)
+Notation (numstud, numtest, score)
+*/
+
+CREATE DATABASE IF NOT EXISTS tp;
+use tp;
+
+CREATE TABLE IF NOT EXISTS matter (
+    codemat VARCHAR(20) PRIMARY KEY NOT NULL,
+    wording VARCHAR(50),
+    coef FLOAT(2)
+);
+
+CREATE TABLE IF NOT EXISTS student (
+    numstud INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    name VARCHAR(30),
+    firstname VARCHAR(30),
+    dateofbirth DATE,
+    street VARCHAR(40),
+    postalcod CHAR(5),
+    city VARCHAR(40)
+);
+
+CREATE TABLE IF NOT EXISTS test (
+    numtest INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    testdate DATE,
+    place varchar(20),
+    codemat VARCHAR(20),
+    FOREIGN KEY (codemat) REFERENCES matter(codemat)
+);
+
+CREATE TABLE IF NOT EXISTS notation (
+    numstud INT NOT NULL,
+    numtest INT NOT NULL,
+    score FLOAT(2),
+    PRIMARY KEY(numstud, numtest),
+    FOREIGN KEY (numstud) REFERENCES student(numstud),
+    FOREIGN KEY (numtest) REFERENCES test(numtest)
+);
